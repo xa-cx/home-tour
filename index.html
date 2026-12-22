@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#222824"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>室内漫游 · 方案 06</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23184f40'/%3E%3Cpath d='M6 14 16 6l10 8v12H6ZM13 26V16h6v10' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="v37.webp">
+<style>
+:root{--pad:clamp(16px,3.1vw,42px);--top:max(var(--pad),env(safe-area-inset-top));--left:max(var(--pad),env(safe-area-inset-left));--right:max(var(--pad),env(safe-area-inset-right));--bottom:max(22px,env(safe-area-inset-bottom));--ink:#243d34;--mint:#bfe9d1;--diam:clamp(122px,32vw,155px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow:hidden;height:100%;overscroll-behavior:none;background:#242a27;color:white;font:15px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;user-select:none;-webkit-user-select:none}
+button{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;color:inherit;cursor:pointer;font:inherit;border:none;background:none;padding:0;touch-action:manipulation}
+button:active{filter:brightness(.84)}button:focus-visible{outline:3px solid #62b093;outline-offset:2px}
+svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}
+[hidden]{display:none!important}
+#home{position:fixed;inset:0;isolation:isolate;overflow:hidden;background:#595b56 center/cover no-repeat url(v37.webp)}
+#view,#cover,.shade{position:absolute;inset:0;width:100%;height:100%}
+#view{touch-action:none;cursor:grab}#view:active{cursor:grabbing}
+#cover{background:#666 url(v37.webp) center/cover no-repeat;pointer-events:none;transition:opacity .45s}
+.ready #cover{opacity:0}
+.shade{pointer-events:none;background:linear-gradient(#0e201c55,transparent 21%,transparent 62%,#10171255)}
+header{position:absolute;top:var(--top);left:var(--left);right:var(--right);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.glass{background:#12221fd1;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid #ffffff35;box-shadow:0 3px 15px #121e1a18;pointer-events:auto}
+#where{border-radius:17px;gap:11px;min-height:53px;padding:7px 14px;text-align:left}
+#where .home-icon{color:#d1f6de;width:25px;height:25px;stroke-width:1.6}
+small{font-size:11px;letter-spacing:.06em}
+#where small{display:block;color:#dfebe4;font-size:10px;letter-spacing:.12em}
+#room{font-size:17px;line-height:1.25;display:block}
+.tools{display:flex;gap:9px}.tools button{border-radius:25px;height:44px;padding:0 15px;font-weight:550}
+.tools #full{width:44px;padding:0}
+#mini{position:absolute;bottom:calc(var(--bottom) + 10px);right:var(--right);border-radius:19px;overflow:hidden;flex-direction:column;gap:1px;padding:9px 10px 7px;background:#152620c7}
+#mini canvas{width:clamp(99px,25vw,145px);height:auto}
+#mini small{font-size:11px;font-weight:500;display:flex;align-items:center;gap:2px}
+#stick{position:absolute;left:calc(var(--left) + 9px);bottom:calc(var(--bottom) + 9px);width:var(--diam);height:var(--diam);border-radius:50%;border:1.5px solid #ffffffb0;box-shadow:inset 0 0 0 5px #ffffff18,0 4px 15px #0e171722;background:#23342c52;touch-action:none;cursor:grab;display:grid;place-items:center;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+#stick>*{pointer-events:none}#stick svg{position:absolute;width:96%;height:96%;stroke-width:2;opacity:.92}
+#knob{border-radius:50%;width:43%;height:43%;background:linear-gradient(155deg,#fffffffb,#e8ece6d9);box-shadow:inset 0 -3px 4px #1a312318,0 3px 9px #0003;border:1px solid white;display:grid;place-items:center;transition:transform .14s ease-out}
+#knob:after{content:"";width:23%;height:23%;border-radius:50%;background:#4f665d77}
+#stick.active{background:#12352985;cursor:grabbing;border-color:#cffde2}
+#stick.active #knob{transition:none;background:var(--mint)}
+#hint,#loading{position:absolute;left:50%;transform:translateX(-50%);padding:9px 15px;border-radius:24px;white-space:nowrap;pointer-events:none;font-size:13px;letter-spacing:.04em}
+#hint{bottom:calc(var(--bottom) + 19px);transition:opacity .3s;opacity:0}#hint.show{opacity:1}
+#loading{top:48%;display:flex;align-items:center;gap:9px}
+#loading:before{content:"";border:2px solid #fff3;border-top-color:white;border-radius:50%;width:14px;height:14px;animation:spin .85s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ready #loading,.failed #loading:before,.failed #stick,.failed #mini,.failed #where{display:none}
+.failed header{justify-content:flex-end}.failed #loading{white-space:normal;width:max-content;max-width:85vw}
+dialog{color:var(--ink);background:#f8f9f6;border:none;border-radius:24px;width:min(760px,96vw);max-width:100vw;max-height:90dvh;padding:0;overflow:auto;overscroll-behavior:contain;box-shadow:0 16px 95px #101c1738}
+dialog::backdrop{background:#101c1791;backdrop-filter:blur(4px)}
+.bar{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:18px 22px 13px;background:inherit;z-index:3;gap:10px}
+h2,p{margin:0}h2{font-size:20px}.bar small{color:#577067;font-weight:500;margin-left:5px}
+.close,.arrow{background:#e6ece6;border-radius:50%;width:42px;height:42px;font-size:26px;flex:none}
+.grid{display:grid;gap:13px;grid-template-columns:repeat(3,minmax(0,1fr));padding:3px 22px max(22px,env(safe-area-inset-bottom))}
+.card{display:block;text-align:left;position:relative;width:100%}
+.card img{width:100%;aspect-ratio:1.6;object-fit:cover;border-radius:13px;display:block;background:#e3e7e2}
+.card span{font-size:14px;line-height:1.45;display:block;margin:5px 2px 2px;font-weight:550}
+.card[aria-current=true] img{outline:3px solid #207355;outline-offset:1px}
+.card[aria-current=true]:after{content:"当前";position:absolute;right:7px;top:7px;background:#175d49;color:white;font-size:11px;border-radius:20px;padding:3px 9px}
+#group{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 22px 15px}
+#group button{background:#e6ede7;padding:7px 14px;border-radius:26px;flex:none;font-size:14px}
+#group [aria-pressed=true]{background:#184f40;color:white}
+#photo{background:#101413;color:#fff;width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0;margin:0}
+#photo[open]{display:flex;flex-direction:column}#photo .bar{padding:var(--top) var(--right) 12px var(--left)}
+#photo img{width:100%;height:100%;min-height:0;flex:1;object-fit:contain;touch-action:pan-y pinch-zoom;-webkit-user-drag:none}
+#photo .close,.arrow{background:#ffffff24}#counter{color:#e1ece8;font-variant-numeric:tabular-nums}
+#photo footer{display:flex;align-items:center;justify-content:space-between;text-align:center;padding:15px var(--right) var(--bottom) var(--left);gap:8px}
+#photo strong{font-size:17px}
+@media(max-width:660px){
+ .tools{gap:6px}.tools button{font-size:14px;height:42px;padding-inline:12px}.tools #full{width:42px}
+ #where{padding:7px 11px;gap:7px}#where .home-icon{width:22px}
+ #hint{bottom:calc(var(--bottom) + var(--diam) + 34px);font-size:12px}
+ dialog:not(#photo){width:100vw;margin:auto 0 0;max-height:83dvh;border-radius:22px 22px 0 0}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-inline:16px}.bar{padding:14px 16px 11px}#group{padding-inline:16px}
+}
+@media(max-height:540px){:root{--diam:110px;--pad:12px;--bottom:max(10px,env(safe-area-inset-bottom))}#mini canvas{width:90px}#where{min-height:41px}#where small{display:none}#hint{font-size:12px;bottom:var(--bottom)}#photo .bar,#photo footer{position:absolute;left:0;right:0;background:none}#photo footer{bottom:0}#photo strong,#counter{text-shadow:0 1px 5px black}.arrow,#photo .close{background:#19221ccc}}
+</style></head>
+<body><main id="home">
+<canvas id="view" aria-label="全屋三维漫游。拖动画面转向，使用左下摇杆移动。"></canvas><div id="cover"></div><div class="shade"></div>
+<header><button id="where" class="glass" aria-label="切换房间" aria-haspopup="dialog">
+<svg class="home-icon" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3Z M9 20V12h6v8"/></svg>
+<span><small>室内漫游 06</small><b id="room">客厅</b></span>
+<svg viewBox="0 0 24 24" style="width:16px"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="tools"><button class="glass" id="album" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.3"/><path d="m4 17 5-4 3 2 4-4 5 5"/></svg>效果图</button>
+<button id="full" class="glass" aria-label="全屏"><svg viewBox="0 0 24 24"><path id="fullPath" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></div>
+</header>
+<div id="stick" role="group" aria-label="移动摇杆"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="37" stroke-opacity=".38" stroke-dasharray="1 5"/><path d="m54 16 6-5 6 5M104 54l5 6-5 6M54 104l6 5 6-5M16 54l-5 6 5 6"/></svg><div id="knob"></div></div>
+<button id="mini" class="glass" aria-label="打开房间列表"><canvas id="map" width="390" height="287"></canvas><small>切换房间 <svg viewBox="0 0 24 24" style="width:13px;height:13px"><path d="m9 6 6 6-6 6"/></svg></small></button>
+<div class="glass" id="hint">左手摇杆移动　右手滑动转向</div><div class="glass" id="loading" role="status">正在加载漫游</div>
+</main>
+<dialog id="rooms" aria-labelledby="roomTitle"><div class="bar"><h2 id="roomTitle">切换房间</h2><button class="close" aria-label="关闭房间列表">×</button></div><div class="grid"></div></dialog>
+<dialog id="pics" aria-labelledby="picsTitle"><div class="bar"><h2 id="picsTitle">效果图 <small>40 张</small></h2><button class="close" aria-label="关闭效果图">×</button></div><div id="group"></div><div class="grid"></div></dialog>
+<dialog id="photo" aria-label="查看大图"><div class="bar"><span id="counter"></span><button class="close" aria-label="关闭大图">×</button></div><img id="large" alt=""><footer><button class="arrow" id="prev" aria-label="上一张">‹</button><strong id="caption"></strong><button class="arrow" id="next" aria-label="下一张">›</button></footer></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const photos=[[37,"客厅全景与阳台"],[1,"客厅全景"],[33,"沙发与空调"],[30,"电视墙正面"],[6,"深灰展柜"],[5,"电视墙窄边吊"],[3,"双眼皮吊顶近景"],[2,"客厅上照"],[31,"薄双眼皮关灯带"],[34,"吊顶横梁收口"],[4,"阳台外窗帘"],[42,"空调与阳台通道"],[29,"阳台洗衣区"],[9,"餐厅风扇灯"],[43,"餐椅收进桌下"],[10,"餐边柜与冰箱"],[8,"灶台与洗菜盆"],[7,"洗菜盆正面"],[32,"灶台正面"],[35,"入户深灰门"],[38,"玄关鞋柜与换鞋凳"],[28,"小米猫眼门锁"],[36,"室内深灰门"],[25,"入户长梁"],[26,"过道下沿抬高"],[27,"过道横向缩短"],[11,"保留主卧窗台"],[12,"小梳妆台"],[13,"主卧收纳柜"],[15,"主卧吊顶"],[14,"次卧移门衣柜"],[16,"次卧吊顶"],[17,"客卧吊顶"],[21,"双扇推拉开启"],[22,"双扇推拉关闭"],[23,"单门配窗开启"],[24,"单门配窗关闭"],[18,"主卫布局"],[19,"客卫布局"],[20,"客卫热水器"]], groups={'全部':null,'客厅阳台':[37,1,33,30,6,5,3,2,31,34,4,42,29],'餐厨':[9,43,10,8,7,32],'玄关过道':[35,38,28,36,25,26,27],'卧室':[11,12,13,15,14,16,17,21,22,23,24],'卫浴':[18,19,20]};
+let current=0,visible=photos,swipeStart;
+const card=(n,title,click)=>{
+ const b=document.createElement('button'),img=new Image(),txt=document.createElement('span');
+ b.className='card';img.alt='';img.loading='lazy';img.src='v'+n+'.webp';txt.textContent=title;b.append(img,txt);b.onclick=click;return b;
+};
+for(const dlg of document.querySelectorAll('dialog')){
+ dlg.querySelector('.close').onclick=()=>dlg.close();
+ dlg.onclick=e=>{if(e.target===dlg&&e.clientY<dlg.getBoundingClientRect().top)dlg.close()};
+}
+function showImage(i){
+ current=(i+visible.length)%visible.length;
+ const [n,name]=visible[current];$('large').src='v'+n+'.webp';$('large').alt=$('caption').textContent=name;
+ $('counter').textContent=(current+1)+' / '+visible.length;
+ if(!$('photo').open)$('photo').showModal();
+}
+$('next').onclick=()=>showImage(current+1);$('prev').onclick=()=>showImage(current-1);
+$('photo').onkeydown=e=>{if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('next').click()};
+$('large').ontouchstart=e=>{swipeStart=e.touches.length===1?e.touches[0]:null};
+$('large').ontouchend=e=>{
+ if(!swipeStart||e.touches.length||window.visualViewport?.scale>1.05)return;
+ const dx=e.changedTouches[0].clientX-swipeStart.clientX,dy=e.changedTouches[0].clientY-swipeStart.clientY;
+ if(Math.abs(dx)>Math.max(34,Math.abs(dy)*1.3))showImage(current+(dx<0?1:-1));swipeStart=null;
+};
+for(const [title,subset] of Object.entries(groups)){
+ const b=document.createElement('button');b.textContent=title;
+ b.onclick=()=>{
+   for(const el of $('group').children)el.setAttribute('aria-pressed',el===b);
+   visible=photos.filter(([n])=>!subset||subset.includes(n));
+   $('pics').querySelector('.grid').replaceChildren(...visible.map(([n,name],i)=>card(n,name,()=>showImage(i))));
+   $('pics').scrollTop=0;
+ };$('group').append(b)
+}
+$('album').onclick=()=>{window.stopTour?.();$('pics').showModal();$('group').firstElementChild.click();$('group').scrollLeft=0};
+$('full').hidden=!document.fullscreenEnabled;
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('full').hidden=true}};
+document.onfullscreenchange=()=>{const full=!!document.fullscreenElement;$('full').setAttribute('aria-label',full?'退出全屏':'全屏');$('fullPath').setAttribute('d',full?'M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4':'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5')};
+function fallback(){window.stopTour?.();$('home').className='failed';$('loading').textContent='此设备未能启动漫游，点右上角「效果图」看全屋。';$('view').hidden=true}
+window.addEventListener('error',fallback,{once:true});
+</script>
+<script src="tour.js" onerror="fallback()"></script></body></html>
