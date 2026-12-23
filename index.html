@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>室内漫游与效果图 · 方案 10</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23184f40'/%3E%3Cpath d='M6 14 16 6l10 8v12H6ZM13 26V16h6v10' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="preload" as="image" href="v37.webp?v=10">
+<link rel="preload" as="image" href="v37.webp?v=11">
 <style>
 :root{--pad:clamp(16px,3.1vw,42px);--top:max(var(--pad),env(safe-area-inset-top));--left:max(var(--pad),env(safe-area-inset-left));--right:max(var(--pad),env(safe-area-inset-right));--bottom:max(22px,env(safe-area-inset-bottom));--ink:#243d34;--mint:#bfe9d1;--diam:clamp(122px,32vw,155px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -15,10 +15,10 @@ button{appearance:none;display:inline-flex;align-items:center;justify-content:ce
 button:active{filter:brightness(.84)}button:focus-visible{outline:3px solid #62b093;outline-offset:2px}
 svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}
 [hidden]{display:none!important}
-#home{position:fixed;inset:0;isolation:isolate;overflow:hidden;background:#595b56 center/cover no-repeat url(v37.webp?v=10)}
+#home{position:fixed;inset:0;isolation:isolate;overflow:hidden;background:#595b56 center/cover no-repeat url(v37.webp?v=11)}
 #view,#cover,.shade{position:absolute;inset:0;width:100%;height:100%}
 #view{touch-action:none;cursor:grab}#view:active{cursor:grabbing}
-#cover{background:#666 url(v37.webp?v=10) center/cover no-repeat;pointer-events:none;transition:opacity .45s}
+#cover{background:#666 url(v37.webp?v=11) center/cover no-repeat;pointer-events:none;transition:opacity .45s}
 .ready #cover{opacity:0}
 .shade{pointer-events:none;background:linear-gradient(#0e201c55,transparent 21%,transparent 62%,#10171255)}
 header{position:absolute;top:var(--top);left:var(--left);right:var(--right);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
@@ -77,7 +77,18 @@ h2,p{margin:0}h2{font-size:20px}.bar small{color:#577067;font-weight:500;margin-
 @media(max-height:540px){:root{--diam:110px;--pad:12px;--bottom:max(10px,env(safe-area-inset-bottom))}#mini canvas{width:90px}#where{min-height:41px}#where small{display:none}#hint{font-size:12px;bottom:var(--bottom)}#photo .bar,#photo footer{position:absolute;left:0;right:0;background:none}#photo footer{bottom:0}#photo strong,#counter{text-shadow:0 1px 5px black}.arrow,#photo .close{background:#19221ccc}}
 .tools .measureLink{display:inline-flex;align-items:center;justify-content:center;border-radius:24px;padding:0 16px;background:#d9f6dded;color:#134c40;font-size:15px;font-weight:650;text-decoration:none;min-height:42px}
 @media(max-width:470px){.tools .measureLink{padding:0 12px;font-size:14px}#where .home-icon{display:none}.tools #album{padding:0 10px}}
-@media(max-width:374px){.tools{gap:4px}#where{gap:3px;padding:7px}#album svg{display:none}.tools .measureLink{padding:0 9px}}
+@media(max-width:374px){.tools{gap:4px}#where{gap:3px;padding:7px}#album svg{display:none}.tools .measureLink{padding:0 8px;font-size:13px}#where small{display:none}#where #room{font-size:14px}#where{padding-inline:5px}}
+#doorsBtn{position:absolute;right:var(--right);top:calc(var(--top) + 66px);height:44px;padding:0 14px;border-radius:24px;font-size:14px}
+#home:not(.ready) #doorsBtn{display:none}
+#doors{width:min(440px,96vw);padding-bottom:max(16px,env(safe-area-inset-bottom))}
+#doors p{color:#536e65;font-size:13px;padding:0 17px 13px}
+#doorChoices{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 14px}
+#doorChoices button{background:#e9eeeb;border-radius:12px;min-height:52px;justify-content:space-between;padding:0 11px;font-size:14px}
+#doorChoices button[aria-pressed=true]{background:#d9f2de;color:#184c39}
+#doorChoices small{font-size:12px;font-weight:650}
+#doorNotice{min-height:23px;padding-top:10px!important}
+@media(max-height:540px){#doorsBtn{top:calc(var(--top) + 50px);height:40px}}
+@media(max-width:395px){.tools{gap:4px}.tools .measureLink{padding-inline:8px}#album svg{display:none}#where{padding-inline:8px}}
 </style></head>
 <body><main id="home">
 <canvas id="view" aria-label="全屋三维漫游。拖动画面转向，使用左下摇杆移动。"></canvas><div id="cover"></div><div class="shade"></div>
@@ -85,20 +96,22 @@ h2,p{margin:0}h2{font-size:20px}.bar small{color:#577067;font-weight:500;margin-
 <svg class="home-icon" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3Z M9 20V12h6v8"/></svg>
 <span><small>室内漫游 10</small><b id="room">客厅</b></span>
 <svg viewBox="0 0 24 24" style="width:16px"><path d="m6 9 6 6 6-6"/></svg></button>
-<div class="tools"><a class="glass measureLink" href="measure.html">复尺</a><button class="glass" id="album" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.3"/><path d="m4 17 5-4 3 2 4-4 5 5"/></svg>效果图</button>
+<div class="tools"><a class="glass measureLink" href="measure.html?v=11#plan">平面量尺</a><button class="glass" id="album" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.3"/><path d="m4 17 5-4 3 2 4-4 5 5"/></svg>效果图</button>
 <button id="full" class="glass" aria-label="全屏"><svg viewBox="0 0 24 24"><path id="fullPath" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></div>
 </header>
 <div id="stick" role="group" aria-label="移动摇杆"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="37" stroke-opacity=".38" stroke-dasharray="1 5"/><path d="m54 16 6-5 6 5M104 54l5 6-5 6M54 104l6 5 6-5M16 54l-5 6 5 6"/></svg><div id="knob"></div></div>
 <button id="mini" class="glass" aria-label="打开房间列表"><canvas id="map" width="390" height="287"></canvas><small>切换房间 <svg viewBox="0 0 24 24" style="width:13px;height:13px"><path d="m9 6 6 6-6 6"/></svg></small></button>
 <div class="glass" id="hint">左手摇杆移动　右手滑动转向</div><div class="glass" id="loading" role="status">正在加载漫游</div>
+<button id="doorsBtn" class="glass" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V3h12v18M6 3l8 3v15M11 13v1"/></svg>门窗</button>
 </main>
+<dialog id="doors" aria-labelledby="doorTitle"><div class="bar"><h2 id="doorTitle">门窗开合</h2><button class="close" aria-label="关闭门窗面板">×</button></div><p>轻点画面里的门扇或把手就能开关。门扇完全打开后，也可以从这里关门。</p><div id="doorChoices"></div><p id="doorNotice" role="status">只在本次漫游中生效。</p></dialog>
 <dialog id="rooms" aria-labelledby="roomTitle"><div class="bar"><h2 id="roomTitle">切换房间</h2><button class="close" aria-label="关闭房间列表">×</button></div><div class="grid"></div></dialog>
-<dialog id="pics" aria-labelledby="picsTitle"><div class="bar"><h2 id="picsTitle">方案 10 · 效果图 <small id="total">59 张</small></h2><button class="close" aria-label="关闭效果图">×</button></div><div id="group"></div><div class="grid"></div></dialog>
+<dialog id="pics" aria-labelledby="picsTitle"><div class="bar"><h2 id="picsTitle">方案 10 · 效果图 <small id="total">61 张</small></h2><button class="close" aria-label="关闭效果图">×</button></div><div id="group"></div><div class="grid"></div></dialog>
 <dialog id="photo" aria-label="查看大图"><div class="bar"><span id="counter"></span><button class="close" aria-label="关闭大图">×</button></div><img id="large" alt=""><footer><button class="arrow" id="prev" aria-label="上一张">‹</button><strong id="caption"></strong><button class="arrow" id="next" aria-label="下一张">›</button></footer></dialog>
 <script>
 const $=id=>document.getElementById(id);
-const photos=[[53,"阳台三分格窗"],[54,"阳台家政柜侧面"],[56,"电视边吊接大梁"],[61,"玻璃外扩区 · 从客卧看向厨房"],[62,"玻璃外扩区 · 从厨房看向客卧"],[59,"次卧儿童房"],[44,"进门看双侧玄关"],[51,"凹位烟灶与窗前水槽"],[50,"入户长梁与过道洞口"],[55,"阳台电视端留空"],[57,"两侧平开窗"],[58,"阳台短白纱"],[60,"次卧书桌"],[45,"左手洞洞板与全身镜"],[46,"右柜中空台面"],[47,"打开高鞋柜"],[48,"主卫雾面玻璃门"],[49,"客卫雾面玻璃门"],[52,"厨房凹位侧视"],[37,"客厅全景与阳台"],[1,"客厅全景"],[30,"电视墙正面"],[33,"沙发与空调"],[21,"双扇推拉开启"],[22,"双扇推拉关闭"],[23,"单门配窗开启"],[24,"单门配窗关闭"],[29,"阳台洗衣区"],[4,"阳台外窗帘"],[42,"空调与阳台通道"],[6,"深灰展柜"],[5,"电视墙窄边吊"],[3,"双眼皮吊顶近景"],[2,"客厅上照"],[31,"薄双眼皮关灯带"],[34,"吊顶横梁收口"],[35,"入户深灰门"],[38,"右手玄关柜"],[28,"小米猫眼门锁"],[36,"室内深灰门"],[25,"入户长梁"],[26,"过道下沿抬高"],[27,"过道横向缩短"],[9,"餐厅风扇灯"],[43,"餐椅收进桌下"],[10,"餐边柜与冰箱"],[8,"灶台与洗菜盆"],[7,"洗菜盆正面"],[32,"灶台正面"],[11,"保留主卧窗台"],[12,"小梳妆台"],[13,"主卧收纳柜"],[15,"主卧吊顶"],[14,"次卧移门衣柜"],[16,"次卧吊顶"],[17,"客卧吊顶"],[18,"主卫布局"],[19,"客卫布局"],[20,"客卫热水器"]], groups={"全部":null,"本次更新":[53,54,56,61,62,59,44,51,50,55,57,58,60,45,46,47,48,49,52],"外扩区":[61,62,21,22,23,24],"阳台":[53,54,55,57,58,29,4,42],"客厅":[37,1,33,30,6,5,3,2,31,34,56],"玄关过道":[44,45,46,47,50,35,38,28,36,25,26,27],"餐厨":[51,52,9,43,10,8,7,32],"卧室":[59,60,11,12,13,15,14,16,17],"卫浴":[48,49,18,19,20]};
-const imageURL=n=>'v'+n+'.webp?v=10';
+const photos=[[63,"抬高台面与朝外双格"],[64,"洗衣池斜搓板近景"],[33,"沙发与空调"],[29,"阳台洗衣区"],[53,"阳台三分格窗"],[54,"阳台家政柜侧面"],[56,"电视边吊接大梁"],[61,"玻璃外扩区 · 从客卧看向厨房"],[62,"玻璃外扩区 · 从厨房看向客卧"],[59,"次卧儿童房"],[44,"进门看双侧玄关"],[51,"凹位烟灶与窗前水槽"],[50,"入户长梁与过道洞口"],[55,"阳台电视端留空"],[57,"两侧平开窗"],[58,"阳台短白纱"],[60,"次卧书桌"],[45,"左手洞洞板与全身镜"],[46,"右柜中空台面"],[47,"打开高鞋柜"],[48,"主卫雾面玻璃门"],[49,"客卫雾面玻璃门"],[52,"厨房凹位侧视"],[37,"客厅全景与阳台"],[1,"客厅全景"],[30,"电视墙正面"],[21,"双扇推拉开启"],[22,"双扇推拉关闭"],[23,"单门配窗开启"],[24,"单门配窗关闭"],[4,"阳台外窗帘"],[42,"空调与阳台通道"],[6,"深灰展柜"],[5,"电视墙窄边吊"],[3,"双眼皮吊顶近景"],[2,"客厅上照"],[31,"薄双眼皮关灯带"],[34,"吊顶横梁收口"],[35,"入户深灰门"],[38,"右手玄关柜"],[28,"小米猫眼门锁"],[36,"室内深灰门"],[25,"入户长梁"],[26,"过道下沿抬高"],[27,"过道横向缩短"],[9,"餐厅风扇灯"],[43,"餐椅收进桌下"],[10,"餐边柜与冰箱"],[8,"灶台与洗菜盆"],[7,"洗菜盆正面"],[32,"灶台正面"],[11,"保留主卧窗台"],[12,"小梳妆台"],[13,"主卧收纳柜"],[15,"主卧吊顶"],[14,"次卧移门衣柜"],[16,"次卧吊顶"],[17,"客卧吊顶"],[18,"主卫布局"],[19,"客卫布局"],[20,"客卫热水器"]], groups={"全部":null,"本次更新":[63,64,33,29,53,54,56,61,62,59,44,51,50,55,57,58,60,45,46,47,48,49,52],"外扩区":[61,62,21,22,23,24],"阳台":[63,64,53,54,55,57,58,29,4,42],"客厅":[37,1,33,30,6,5,3,2,31,34,56],"玄关过道":[44,45,46,47,50,35,38,28,36,25,26,27],"餐厨":[51,52,9,43,10,8,7,32],"卧室":[59,60,11,12,13,15,14,16,17],"卫浴":[48,49,18,19,20]};
+const imageURL=n=>'v'+n+'.webp?v=11';
 let current=0,visible=photos,swipeStart;
 const card=(n,title,click)=>{
  const b=document.createElement('button'),img=new Image(),txt=document.createElement('span');
@@ -148,4 +161,4 @@ document.onfullscreenchange=()=>{const full=!!document.fullscreenElement;$('full
 function fallback(){window.stopTour?.();$('home').className='failed';$('loading').textContent='此设备未能启动漫游，点右上角「效果图」看全屋。';$('view').hidden=true}
 window.addEventListener('error',fallback,{once:true});
 </script>
-<script src="tour.js?v=10" onerror="fallback()"></script></body></html>
+<script src="tour.js?v=11" onerror="fallback()"></script></body></html>
