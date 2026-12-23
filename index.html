@@ -4,9 +4,9 @@
 <meta name="theme-color" content="#222824"><meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
-<title>室内漫游与效果图 · 方案 10</title>
+<title>室内漫游与效果图 · 方案 13</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23184f40'/%3E%3Cpath d='M6 14 16 6l10 8v12H6ZM13 26V16h6v10' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="preload" as="image" href="v37.webp?v=12">
+<link rel="preload" as="image" href="v37.webp?v=13">
 <style>
 :root{--pad:clamp(16px,3.1vw,42px);--top:max(var(--pad),env(safe-area-inset-top));--left:max(var(--pad),env(safe-area-inset-left));--right:max(var(--pad),env(safe-area-inset-right));--bottom:max(22px,env(safe-area-inset-bottom));--ink:#243d34;--mint:#bfe9d1;--diam:clamp(122px,32vw,155px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -15,10 +15,10 @@ button{appearance:none;display:inline-flex;align-items:center;justify-content:ce
 button:active{filter:brightness(.84)}button:focus-visible{outline:3px solid #62b093;outline-offset:2px}
 svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}
 [hidden]{display:none!important}
-#home{position:fixed;inset:0;isolation:isolate;overflow:hidden;background:#595b56 center/cover no-repeat url(v37.webp?v=12)}
+#home{position:fixed;inset:0;isolation:isolate;overflow:hidden;background:#595b56 center/cover no-repeat url(v37.webp?v=13)}
 #view,#cover,.shade{position:absolute;inset:0;width:100%;height:100%}
 #view{touch-action:none;cursor:grab}#view:active{cursor:grabbing}
-#cover{background:#666 url(v37.webp?v=12) center/cover no-repeat;pointer-events:none;transition:opacity .45s}
+#cover{background:#666 url(v37.webp?v=13) center/cover no-repeat;pointer-events:none;transition:opacity .45s}
 .ready #cover{opacity:0}
 .shade{pointer-events:none;background:linear-gradient(#0e201c55,transparent 21%,transparent 62%,#10171255)}
 header{position:absolute;top:var(--top);left:var(--left);right:var(--right);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
@@ -89,29 +89,128 @@ h2,p{margin:0}h2{font-size:20px}.bar small{color:#577067;font-weight:500;margin-
 #doorNotice{min-height:23px;padding-top:10px!important}
 @media(max-height:540px){#doorsBtn{top:calc(var(--top) + 50px);height:40px}}
 @media(max-width:395px){.tools{gap:4px}.tools .measureLink{padding-inline:8px}#album svg{display:none}#where{padding-inline:8px}}
+#ly-controls{margin:0 0 14px;padding:0 0 13px;border-bottom:1px solid var(--line)}
+.ly-heading,.ly-pos,#ly-looks,.ly-links,.ly-top,#ly-foot,.ly-buttons,.ly-top>div{display:flex;align-items:center;gap:7px}
+.ly-heading,.ly-top,#ly-foot{justify-content:space-between}
+.ly-heading strong{font-size:15px;letter-spacing:.03em}
+#ly-browse{padding:2px;border:none;font-size:12px;color:#28634f;text-decoration:underline;text-underline-offset:4px}
+#ly-looks{gap:3px;background:#ecefea;padding:3px;border-radius:9px;margin:10px 0}
+#ly-looks button{font-size:13px;flex:1;padding:6px;border:0;background:none;border-radius:7px}
+#ly-looks button[aria-pressed=true],#ly-show button[aria-pressed=true]{background:#225f50;color:white;box-shadow:0 1px 4px #102f2018}
+.ly-pos select{min-width:0;flex:1;padding:7px 5px;font-size:13px}
+#ly-visit,.ly-links button{font-size:12px;padding:7px 10px}
+.ly-links{gap:6px}.ly-links button{flex:1;padding:6px 2px}
+#ly-target{display:block;position:relative;width:100%;padding:0;overflow:hidden;border:0;height:100px;margin:9px 0;border-radius:9px;background:#dfe0d8}
+#ly-target img{width:100%;height:100%;object-fit:cover;display:block}
+#ly-target span{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:10px;color:white;background:linear-gradient(transparent 35%,#101810bf);text-shadow:0 1px 2px #0004}
+#ly-target b{font-size:13px}#ly-target small{font-size:12px;color:#fff}
+#hudRight #ly-hud{background:#225844ec;border-color:#dbebd299}
+#ly-dialog{padding:0;max-width:96vw;width:min(1180px,96vw);height:min(96dvh,1040px);max-height:96dvh;border:0;border-radius:15px;color:#263934;background:#f7f6f1;overflow:hidden}
+#ly-dialog[open]{display:flex;flex-direction:column}
+#ly-dialog::backdrop{background:#111914c9;backdrop-filter:blur(5px)}
+#ly-dialog button,#ly-dialog select{font-size:14px;line-height:1.5}
+#ly-dialog select{min-width:0;width:auto;margin:0;max-width:210px}
+.ly-top{padding:11px 17px}.ly-top b{font-size:19px}.ly-top small{letter-spacing:.05em;color:#956a39;margin-right:6px}
+#ly-viewbox{position:relative;flex:1;min-height:0;background:#e3e2da;display:flex;justify-content:center;align-items:center}
+#ly-frame{position:relative;overflow:hidden;isolation:isolate;user-select:none;--cut:47%}
+#ly-live,#ly-real{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#ly-live{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#ly-L,#ly-R{position:absolute;top:12px;background:#16261ed9;color:#fff;font-size:12px;border-radius:5px;padding:5px 10px}
+#ly-L{left:12px}#ly-R{right:12px}
+#ly-handle{position:absolute;background:#fff;box-shadow:0 0 6px #0003;inset:0 auto 0 var(--cut);width:2px;transform:translateX(-50%)}
+#ly-handle b{display:grid;place-content:center;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font:22px/1 sans-serif;width:40px;height:40px;border-radius:50%;color:#2c4036;background:#fff;white-space:nowrap;box-shadow:0 2px 10px #0003}
+#ly-range{appearance:none;position:absolute;inset:0;cursor:ew-resize;opacity:0;touch-action:pan-y;margin:0;padding:0;border:0;width:100%;height:100%}
+#ly-range::-webkit-slider-thumb{appearance:none;width:1px;height:100%}#ly-range::-moz-range-thumb{width:1px;height:100%;border:0}
+#ly-frame:has(#ly-range:focus-visible){outline:2px solid #185d48}
+#ly-foot{padding:12px 16px 0;flex-wrap:wrap}
+#ly-info{font-size:12px;line-height:1.55;margin:8px 16px 13px;color:#685f51}
+#ly-go{font-weight:600}.ly-buttons{gap:4px}
+#ly-dialog #ly-prev,#ly-dialog #ly-next{font-size:20px;line-height:1;padding:8px 14px}
+#ly-dialog #ly-close{font-size:13px}
+@media(max-width:900px){#ly-visit{padding:7px 6px}#hudRight #grabLook{display:none}#ly-foot{padding:8px 10px 0}#ly-dialog button,#ly-dialog select{font-size:13px;padding:6px 8px}}
+@media(max-width:610px){#ly-dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}
+#ly-info{margin:6px 10px max(10px,env(safe-area-inset-bottom))}.ly-top{padding:10px}.ly-top b{font-size:16px}
+#ly-foot .ly-buttons:first-child{flex-basis:100%}#ly-dialog select{flex:1;max-width:none}
+#hudRight #ly-hud{padding:6px 8px}#ly-target{height:82px}#ly-handle b{height:34px;width:34px}}
+@media(max-width:415px){#hudRight #captureView{display:none}#ly-foot button{padding:6px}#ly-dialog #ly-go{font-size:12px}}
+@media(max-height:490px){#ly-info{display:none}.ly-top{padding:4px 10px}.ly-top b{font-size:15px}#ly-foot{padding:5px}#ly-dialog button,#ly-dialog select{padding:4px 6px;font-size:12px}#ly-foot .ly-buttons:first-child{flex-basis:auto}}
+#ly-handle b{font-family:Arial,sans-serif;font-weight:500;font-size:21px;word-spacing:2px;line-height:1}
+
+#compareOpen,#lightMode{min-height:44px;border-radius:23px;padding:0 16px;font-size:14px;font-weight:600;pointer-events:auto}
+#compareOpen{background:#174e40ed;border:1px solid #e3f1df8a;color:#fff;gap:8px}
+#compareOpen svg{width:18px}
+#lighting{position:absolute;top:calc(var(--top) + 66px);left:var(--left);display:flex;gap:7px}
+#lightMode{padding-inline:12px;font-weight:500}
+#home:not(.ready) #lightMode{display:none}
+#home:not(.ready) #compareOpen{margin-right:0}
+#rooms p{margin:0 20px 13px;font-size:13px;color:#54675f}
+dialog#ly-dialog:not(#photo){margin:auto;max-height:96dvh;height:min(96dvh,1060px);width:min(1180px,96vw);border-radius:16px;box-sizing:border-box}
+#ly-dialog button,#ly-dialog select{font:inherit;color:#264438;background:#e3eae4;padding:8px 13px;min-height:40px;border:none;border-radius:9px}
+#ly-dialog #ly-go{background:#205945;color:white;font-weight:600}
+#ly-dialog .ly-top{gap:4px;padding-top:max(10px,env(safe-area-inset-top))}
+#ly-dialog #ly-close{font-size:13px;min-height:38px}
+#ly-dialog #ly-show button[aria-pressed=true]{background:#225f50;color:white}
+#ly-dialog #ly-choose{flex:1;font-size:14px}
+#ly-dialog #ly-live:not([src]){visibility:hidden}
+#ly-dialog #ly-info{margin-bottom:max(12px,env(safe-area-inset-bottom))}
+#ly-dialog.waiting :is(#ly-handle,#ly-L,#ly-range,#ly-show){visibility:hidden}
+#ly-dialog.waiting #ly-go{opacity:.55}
+#ly-dialog.waiting #ly-real{opacity:1}
+#ly-dialog.waiting #ly-R{display:block!important}
+#ly-frame{background:#dadfd9}
+#ly-dialog :is(#ly-prev,#ly-next){padding:5px 14px;min-width:40px}
+#ly-dialog button:focus-visible,#ly-dialog select:focus-visible{outline:2px solid #61a993}
+@media(max-width:690px){
+ dialog#ly-dialog:not(#photo){margin:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}
+ #ly-dialog #ly-foot{padding:9px 10px 0;gap:8px}
+ #ly-dialog .ly-buttons:first-child{flex-basis:100%}
+ #ly-dialog #ly-choose{max-width:none}
+ #ly-dialog button,#ly-dialog select{font-size:13px;padding:6px 9px}
+ #ly-dialog .ly-top{padding-inline:11px}
+ #ly-dialog .ly-top b{font-size:16px}
+}
+@media(max-width:415px){
+ #ly-dialog .ly-top small{font-size:10px;margin-right:1px}
+ #ly-dialog #ly-close{font-size:12px}
+ #ly-dialog .ly-top b{font-size:15px}
+ #ly-dialog button{padding:6px 8px}
+ #ly-dialog #ly-info{font-size:11px}
+ .tools #full{display:none}
+ #compareOpen,#lightMode{font-size:13px;padding-inline:11px}
+ #where #room{font-size:15px}
+}
+@media(max-width:349px){#where small,#compareOpen svg,#lightMode svg{display:none}#ly-dialog button{padding-inline:6px;font-size:12px}#ly-dialog #ly-foot{gap:5px;padding-inline:6px}}
+@media(max-height:510px){
+ dialog#ly-dialog:not(#photo){width:100vw;height:100dvh;max-height:100dvh;max-width:100vw;margin:0;border-radius:0}
+ #lighting{top:calc(var(--top) + 50px)}
+ #ly-dialog #ly-foot{padding:4px 8px;gap:4px}#ly-dialog .ly-top{padding:3px 8px}
+ #ly-dialog button,#ly-dialog select,#ly-dialog #ly-close,#ly-dialog :is(#ly-prev,#ly-next){min-height:32px;padding:4px 7px;font-size:12px}
+ #ly-dialog .ly-buttons:first-child{flex-basis:auto}#ly-dialog #ly-info{display:none}
+ #ly-dialog #ly-choose{min-width:110px;max-width:130px;padding:4px}
+}
 </style></head>
 <body><main id="home">
 <canvas id="view" aria-label="全屋三维漫游。拖动画面转向，使用左下摇杆移动。"></canvas><div id="cover"></div><div class="shade"></div>
 <header><button id="where" class="glass" aria-label="切换房间" aria-haspopup="dialog">
 <svg class="home-icon" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3Z M9 20V12h6v8"/></svg>
-<span><small>室内漫游 10</small><b id="room">客厅</b></span>
+<span><small>全屋漫游 13</small><b id="room">客厅</b></span>
 <svg viewBox="0 0 24 24" style="width:16px"><path d="m6 9 6 6 6-6"/></svg></button>
 <div class="tools"><a class="glass measureLink" href="measure.html?v=11#plan">平面量尺</a><button class="glass" id="album" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.3"/><path d="m4 17 5-4 3 2 4-4 5 5"/></svg>效果图</button>
 <button id="full" class="glass" aria-label="全屏"><svg viewBox="0 0 24 24"><path id="fullPath" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></div>
-</header>
+</header><div id="lighting"><button id="compareOpen" class="glass" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect width="19" height="16" x="2.5" y="4" rx="3"/><path d="M12 2v20M4 16l4-5 4 5 4-4 4 5"/></svg>写实对比</button><button id="lightMode" class="glass" aria-label="切换实时光影"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span id="lightText">晴天</span></button></div>
 <div id="stick" role="group" aria-label="移动摇杆"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="37" stroke-opacity=".38" stroke-dasharray="1 5"/><path d="m54 16 6-5 6 5M104 54l5 6-5 6M54 104l6 5 6-5M16 54l-5 6 5 6"/></svg><div id="knob"></div></div>
 <button id="mini" class="glass" aria-label="打开房间列表"><canvas id="map" width="390" height="287"></canvas><small>切换房间 <svg viewBox="0 0 24 24" style="width:13px;height:13px"><path d="m9 6 6 6-6 6"/></svg></small></button>
 <div class="glass" id="hint">左手摇杆移动　右手滑动转向</div><div class="glass" id="loading" role="status">正在加载漫游</div>
 <button id="doorsBtn" class="glass" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V3h12v18M6 3l8 3v15M11 13v1"/></svg>门窗</button>
 </main>
 <dialog id="doors" aria-labelledby="doorTitle"><div class="bar"><h2 id="doorTitle">门窗开合</h2><button class="close" aria-label="关闭门窗面板">×</button></div><p>轻点画面里的门扇或把手就能开关。门扇完全打开后，也可以从这里关门。</p><div id="doorChoices"></div><p id="doorNotice" role="status">只在本次漫游中生效。</p></dialog>
-<dialog id="rooms" aria-labelledby="roomTitle"><div class="bar"><h2 id="roomTitle">切换房间</h2><button class="close" aria-label="关闭房间列表">×</button></div><div class="grid"></div></dialog>
-<dialog id="pics" aria-labelledby="picsTitle"><div class="bar"><h2 id="picsTitle">方案 10 · 效果图 <small id="total">61 张</small></h2><button class="close" aria-label="关闭效果图">×</button></div><div id="group"></div><div class="grid"></div></dialog>
+<dialog id="rooms" aria-labelledby="roomTitle"><div class="bar"><h2 id="roomTitle">切换房间</h2><button class="close" aria-label="关闭房间列表">×</button></div><p>电梯厅和门外走廊为示意布局，实际尺寸待核。</p><div class="grid"></div></dialog>
+<dialog id="pics" aria-labelledby="picsTitle"><div class="bar"><h2 id="picsTitle">方案 13 · 效果图 <small id="total">74 张</small></h2><button class="close" aria-label="关闭效果图">×</button></div><div id="group"></div><div class="grid"></div></dialog>
 <dialog id="photo" aria-label="查看大图"><div class="bar"><span id="counter"></span><button class="close" aria-label="关闭大图">×</button></div><img id="large" alt=""><footer><button class="arrow" id="prev" aria-label="上一张">‹</button><strong id="caption"></strong><button class="arrow" id="next" aria-label="下一张">›</button></footer></dialog>
 <script>
 const $=id=>document.getElementById(id);
-const photos=[[64,"加宽洗衣盆 · 右高左低的搓板"],[63,"抬高台面与朝外双格"],[33,"沙发与空调"],[29,"阳台洗衣区"],[53,"阳台三分格窗"],[54,"阳台家政柜侧面"],[56,"电视边吊接大梁"],[61,"玻璃外扩区 · 从客卧看向厨房"],[62,"玻璃外扩区 · 从厨房看向客卧"],[59,"次卧儿童房"],[44,"进门看双侧玄关"],[51,"凹位烟灶与窗前水槽"],[50,"入户长梁与过道洞口"],[55,"阳台电视端留空"],[57,"两侧平开窗"],[58,"阳台短白纱"],[60,"次卧书桌"],[45,"左手洞洞板与全身镜"],[46,"右柜中空台面"],[47,"打开高鞋柜"],[48,"主卫雾面玻璃门"],[49,"客卫雾面玻璃门"],[52,"厨房凹位侧视"],[37,"客厅全景与阳台"],[1,"客厅全景"],[30,"电视墙正面"],[21,"双扇推拉开启"],[22,"双扇推拉关闭"],[23,"单门配窗开启"],[24,"单门配窗关闭"],[4,"阳台外窗帘"],[42,"空调与阳台通道"],[6,"深灰展柜"],[5,"电视墙窄边吊"],[3,"双眼皮吊顶近景"],[2,"客厅上照"],[31,"薄双眼皮关灯带"],[34,"吊顶横梁收口"],[35,"入户深灰门"],[38,"右手玄关柜"],[28,"小米猫眼门锁"],[36,"室内深灰门"],[25,"入户长梁"],[26,"过道下沿抬高"],[27,"过道横向缩短"],[9,"餐厅风扇灯"],[43,"餐椅收进桌下"],[10,"餐边柜与冰箱"],[8,"灶台与洗菜盆"],[7,"洗菜盆正面"],[32,"灶台正面"],[11,"保留主卧窗台"],[12,"小梳妆台"],[13,"主卧收纳柜"],[15,"主卧吊顶"],[14,"次卧移门衣柜"],[16,"次卧吊顶"],[17,"客卧吊顶"],[18,"主卫布局"],[19,"客卫布局"],[20,"客卫热水器"]], groups={"全部":null,"本次更新":[64,63,33,29,53,54,56,61,62,59,44,51,50,55,57,58,60,45,46,47,48,49,52],"外扩区":[61,62,21,22,23,24],"阳台":[64,63,53,54,55,57,58,29,4,42],"客厅":[37,1,33,30,6,5,3,2,31,34,56],"玄关过道":[44,45,46,47,50,35,38,28,36,25,26,27],"餐厨":[51,52,9,43,10,8,7,32],"卧室":[59,60,11,12,13,15,14,16,17],"卫浴":[48,49,18,19,20]};
-const imageURL=n=>'v'+n+'.webp?v=12';
+const photos=[[71,"电梯厅"],[72,"门外走廊"],[73,"从走廊回家"],[63,"次卧床头五门柜"],[64,"从窗边看次卧衣柜"],[59,"次卧儿童房"],[60,"次卧书桌"],[61,"次卧短帘"],[65,"主卧窗内双帘"],[66,"主卧窗内合帘"],[67,"主卧梳妆区"],[68,"次卧看大路"],[69,"客卧看大路"],[70,"外窗转角"],[62,"入户长梁与柜顶"],[37,"客厅全景与阳台"],[84,"加宽洗衣盆 · 右高左低的搓板"],[83,"抬高台面与朝外双格"],[1,"客厅全景"],[30,"电视墙正面"],[33,"沙发与空调"],[81,"玻璃外扩区 · 从客卧看向厨房"],[82,"玻璃外扩区 · 从厨房看向客卧"],[21,"双扇推拉开启"],[22,"双扇推拉关闭"],[23,"单门配窗开启"],[24,"单门配窗关闭"],[11,"保留主卧窗台"],[12,"小梳妆台"],[13,"主卧收纳柜"],[15,"主卧吊顶"],[14,"次卧移门衣柜"],[16,"次卧吊顶"],[17,"客卧吊顶"],[53,"阳台三分格窗"],[54,"阳台家政柜侧面"],[55,"阳台电视端留空"],[57,"两侧平开窗"],[58,"阳台短白纱"],[29,"阳台洗衣区"],[4,"阳台外窗帘"],[42,"空调与阳台通道"],[6,"深灰展柜"],[5,"电视墙窄边吊"],[3,"双眼皮吊顶近景"],[2,"客厅上照"],[31,"薄双眼皮关灯带"],[34,"吊顶横梁收口"],[56,"电视边吊接大梁"],[44,"进门看双侧玄关"],[45,"左手洞洞板与全身镜"],[46,"右柜中空台面"],[47,"打开高鞋柜"],[50,"入户长梁与过道洞口"],[35,"入户深灰门"],[38,"右手玄关柜"],[28,"小米猫眼门锁"],[36,"室内深灰门"],[25,"入户长梁"],[26,"过道下沿抬高"],[27,"过道横向缩短"],[51,"凹位烟灶与窗前水槽"],[52,"厨房凹位侧视"],[9,"餐厅风扇灯"],[43,"餐椅收进桌下"],[10,"餐边柜与冰箱"],[8,"灶台与洗菜盆"],[7,"洗菜盆正面"],[32,"灶台正面"],[48,"主卫雾面玻璃门"],[49,"客卫雾面玻璃门"],[18,"主卫布局"],[19,"客卫布局"],[20,"客卫热水器"]], groups={"全部":null,"本次更新":[71,72,73,63,64,59,60,61,65,66,67,68,69,70,62,37,84,83],"外扩区":[81,82,21,22,23,24],"入户公区":[71,72,73],"卧室":[63,64,59,60,61,65,66,67,68,69,70,11,12,13,15,14,16,17],"阳台":[84,83,53,54,55,57,58,29,4,42],"客厅":[37,1,33,30,6,5,3,2,31,34,56],"玄关过道":[62,44,45,46,47,50,35,38,28,36,25,26,27],"餐厨":[51,52,9,43,10,8,7,32],"卫浴":[48,49,18,19,20]};
+const imageURL=n=>'v'+n+'.webp?v=13';
 let current=0,visible=photos,swipeStart;
 const card=(n,title,click)=>{
  const b=document.createElement('button'),img=new Image(),txt=document.createElement('span');
@@ -161,4 +260,92 @@ document.onfullscreenchange=()=>{const full=!!document.fullscreenElement;$('full
 function fallback(){window.stopTour?.();$('home').className='failed';$('loading').textContent='此设备未能启动漫游，点右上角「效果图」看全屋。';$('view').hidden=true}
 window.addEventListener('error',fallback,{once:true});
 </script>
-<script src="tour.js?v=12" onerror="fallback()"></script></body></html>
+<dialog id="ly-dialog" aria-label="写实图对照">
+<div class="ly-top"><div><small id="ly-count"></small><b id="ly-title"></b></div><button id="ly-close" class="closeCompare" aria-label="返回当前漫游">返回漫游 ×</button></div>
+<div id="ly-viewbox"><div id="ly-frame"><img alt="" id="ly-real"><img alt="当前实时模型" id="ly-live">
+<span id="ly-L">当前模型</span><span id="ly-R">AI 写实图</span><div id="ly-handle"><b>‹ ›</b></div><input aria-label="当前模型占比" type="range" id="ly-range" min="0" max="100" value="47"></div></div>
+<div id="ly-foot"><div class="ly-buttons"><button id="ly-prev" aria-label="上一张">‹</button><select id="ly-choose" aria-label="选择对比视角"></select><button id="ly-next" aria-label="下一张">›</button></div><div class="ly-buttons" id="ly-show"><button data-cut="100">模型</button><button data-cut="47">拖动对比</button><button data-cut="0">写实图</button></div><button id="ly-go" class="primary">从这里漫游</button></div>
+<p id="ly-info"></p></dialog>
+<script>window.realShots=[{"title":"客厅全景","camera":[7450,5200,1370,2850,5590,64,0.06,1680,1120],"room":"客厅","photo":"r1.jpg?v=13"},{"title":"电视与展柜","camera":[4940,6430,1290,4120,3590,60,0.005,1620,1080],"room":"客厅","photo":"r2.jpg?v=13"},{"title":"双侧玄关","camera":[6940,6680,1400,6940,9300,72,0.06,1120,1400],"room":"玄关","photo":"r3.jpg?v=13"},{"title":"餐厅茶水台","camera":[6350,5950,1400,8610,4130,66,0.035,1536,1280],"room":"餐厅","photo":"r4.jpg?v=13"},{"title":"厨房转角","camera":[9930,5300,1450,11480,4450,80,0.09,1536,1280],"room":"厨房","photo":"r5.jpg?v=13"},{"title":"阳台家政区","camera":[1500,4690,1380,1530,7240,71,0.07,1120,1400],"room":"阳台","photo":"r6.jpg?v=13"},{"title":"主卧与飘窗","camera":[4320,3190,1360,2230,1620,67,0.075,1620,1080],"room":"主卧","photo":"r7.jpg?v=13"},{"title":"次卧一体柜","camera":[10490,3220,1380,10460,850,70,0.035,1536,1280],"room":"次卧","photo":"r8.jpg?v=13"},{"title":"客卧与外窗","camera":[9200,6750,1390,10500,8340,78,0.06,1536,1280],"room":"客卧","photo":"r9.jpg?v=13"},{"title":"主卫","camera":[5590,2190,1270,6130,1190,95,0.05,1280,1504],"room":"主卫","photo":"r10.jpg?v=13"},{"title":"客卫","camera":[8110,2240,1320,7500,1100,95,0.045,1280,1504],"room":"客卫","photo":"r11.jpg?v=13"},{"title":"双电梯厅","camera":[8280,9780,1340,10460,11300,80,0.035,1536,1280],"room":"电梯厅","photo":"r12.jpg?v=13"},{"title":"门外走廊","camera":[6970,9830,1370,6970,14800,89,0.03,1536,1280],"room":"门外走廊","photo":"r13.jpg?v=13"},{"title":"开门回家","camera":[7000,11700,1360,6960,9340,75,0.015,1536,1280],"room":"门外走廊","photo":"r14.jpg?v=13"}];
+$("ly-close").onclick=()=>$("ly-dialog").close();
+(()=>{
+const shots=window.realShots, dlg=$('ly-dialog'), frame=$('ly-frame'), box=$('ly-viewbox'), choice=$('ly-choose'),model=$('ly-live'), real=$('ly-real');
+let pos=0, cut=47, phase=1, generation=0, ready=false, failed=false;
+const setInfo=msg=>$('ly-info').textContent=msg;
+function slide(v){
+ cut=v;frame.style.setProperty('--cut',v+'%');$('ly-range').value=v;
+ $('ly-range').setAttribute('aria-valuetext','模型占 '+v+'%');
+ $('ly-handle').hidden=v===0||v===100;
+ $('ly-L').hidden=frame.clientWidth*v/100<86;
+ $('ly-R').hidden=frame.clientWidth*(100-v)/100<85;
+ for(const b of $('ly-show').children)b.setAttribute('aria-pressed',+b.dataset.cut===(v===100||v===0?v:47));
+}
+function fit(){
+ const c=shots[pos].camera,a=c[7]/c[8],w=Math.min(box.clientWidth,box.clientHeight*a);
+ frame.style.width=w+'px';frame.style.height=w/a+'px';slide(cut)
+}
+new ResizeObserver(()=>{if(dlg.open)fit()}).observe(box);
+function capture(){
+ if(!dlg.open||!ready||failed)return;
+ const ticket=++generation;
+ requestAnimationFrame(()=>{
+  if(ticket!==generation||!dlg.open)return;
+  try{
+   const data=window.tourLive.capture(pos);if(!data)throw Error('missing');
+   model.onload=()=>{
+    if(ticket!==generation||!dlg.open)return;
+    dlg.classList.remove('waiting');$('ly-go').disabled=false;fit();
+    setInfo((pos>=11?'公区按示意布置，尺寸待核。':'')+(pos===13?'此角度预览开门状态。':'')+'左侧按当前光影和门窗状态渲染，右侧为固定的 AI 写实参考。')
+   };
+   model.src=data;
+  }catch{setInfo('当前设备未能生成实时画面，可继续浏览写实图。');$('ly-go').disabled=false}
+ })
+}
+function show(i,init=false){
+ if(!dlg.open){window.tourLive?.pause();dlg.showModal()}
+ pos=(i+shots.length)%shots.length;const shot=shots[pos];
+ choice.value=pos;$('ly-title').textContent=shot.title;
+ $('ly-count').textContent=String(pos+1).padStart(2,'0')+' / '+shots.length;
+ dlg.classList.add('waiting');$('ly-go').disabled=true;
+ model.removeAttribute('src');real.alt=shot.title+' · AI 写实参考';real.src=shot.photo;
+ real.onerror=()=>{if(dlg.open){slide(100);setInfo('写实图载入失败，显示实时模型。')}};
+ setInfo(failed?'本机暂不支持实时渲染，可切换写实图。':'正在生成当前模型的同角度画面…');
+ if(init)cut=47;fit();capture()
+}
+for(const [i,s] of shots.entries())choice.add(new Option(String(i+1).padStart(2,'0')+'  '+s.title,i));
+choice.onchange=()=>show(+choice.value);
+$('ly-range').oninput=e=>slide(+e.target.value);
+for(const b of $('ly-show').children)b.onclick=()=>slide(+b.dataset.cut);
+$('ly-next').onclick=()=>show(pos+1);$('ly-prev').onclick=()=>show(pos-1);
+$('ly-go').onclick=()=>{dlg.close();window.tourLive?.jump(pos)};
+dlg.addEventListener('close',()=>{
+ generation++;model.removeAttribute('src');window.tourLive?.resume();
+ if(/^#photo-/.test(location.hash))history.replaceState(null,'',location.href.split('#')[0])
+});
+dlg.addEventListener('keydown',e=>{
+ if(e.target.matches('select,input'))return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(pos+(e.key==='ArrowRight'?1:-1))}
+});
+$('compareOpen').onclick=()=>show(window.tourLive?.current()??pos,true);
+$('lightMode').onclick=()=>{phase=(phase+1)%3;window.tourLive?.style(phase);$('lightText').textContent=['原版','晴天','柔光'][phase]};
+function route(){
+ const m=location.hash.match(/^#(photo|live)-(\d{1,2})$/);
+ if(!m||+m[2]<1||+m[2]>shots.length)return;
+ const i=+m[2]-1;
+ if(m[1]==='photo')show(i,true);else if(ready){if(dlg.open)dlg.close();window.tourLive.jump(i)}
+}
+window.addEventListener('hashchange',route);
+function state(){
+ const home=$('home');if(home.classList.contains('failed')){
+  failed=true;ready=false;
+  if(dlg.open)setInfo('此设备暂不支持实时渲染，可继续查看写实图。');
+ }else if(!ready&&home.classList.contains('ready')){
+  ready=true;if(dlg.open){window.tourLive.pause();capture()}
+ }
+}
+new MutationObserver(state).observe($('home'),{attributes:true,attributeFilter:['class']});
+state();route();
+})();
+
+</script>
+<script src="tour.js?v=13" onerror="fallback()"></script></body></html>
